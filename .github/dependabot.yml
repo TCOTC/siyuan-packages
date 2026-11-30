@@ -27,11 +27,15 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    # 精确跳过单个版本，等下一个补丁出版再提。
-    # ⚠️ 别用 PR 评论里的 `@dependabot ignore this minor version`：那是 7.0.x 整段，
-    # 会把 7.0.3 一起挡掉。这里写死版本号，7.0.3 发布后 Dependabot 会自动重新提 PR。
-    # 条目用完即删，别让它长期堆积。
     ignore:
+      # electron 只用来取类型，版本必须等于思源桌面端实际运行的那一代
+      # （真相源是 siyuan 仓库 `app/package.json` 的 devDependencies.electron）。
+      # 只写包名 = 忽略全部版本；升级只能人工做：核对思源版本后改 catalog。
+      - dependency-name: electron
+      # 精确跳过单个版本，等下一个补丁出版再提。
+      # ⚠️ 别用 PR 评论里的 `@dependabot ignore this minor version`：那是 7.0.x 整段，
+      # 会把 7.0.3 一起挡掉。这里写死版本号，7.0.3 发布后 Dependabot 会自动重新提 PR。
+      # 条目用完即删，别让它长期堆积。
       - dependency-name: typescript
         versions: ["7.0.2"]
     groups:

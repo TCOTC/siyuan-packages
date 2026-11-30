@@ -525,6 +525,7 @@ workflow 里 `uses:` 的版本与它对应的**提交 SHA** 记在 `.github/work
 - **`versioning-strategy: increase` 是刻意的**：默认的 `auto` 对「库」类会 widen，而本仓把直接进产物的依赖钉成精确版本（见第 7 节），被放宽成范围就等于放开产物漂移。
 - **主版本单独出 PR**（`npm-major` 组）：产物体积与行为都可能变，必须逐个对拍；次版本与补丁合组以免刷屏。
 - **`cooldown: default-days: 7`**：新版本先晾 7 天再提 PR，给被撤回或被篡改的发布留出下线时间。与 actions 的锁文件是同一套思路。
+- **`electron` 不进自动升级**（`ignore` 里只写包名 = 忽略全部版本）：本仓只用它的类型，而类型面必须等于思源桌面端实际运行的那一代（真相源是 siyuan 仓库 `app/package.json` 的 `devDependencies.electron`，见第 7 节）。跟着 npm latest 升上去就等于对着不存在的一代写代码，升级只能人工做：先核对思源版本，再改 `pnpm-workspace.yaml`。
 - **cargo 的 PR 合并后要在本地重建**：CI 不跑 `cargo`，`wasm/` 需要 `pnpm --filter code-recognition build:wasm` 重新生成并提交；`wasm-bindgen` 的 crate 版本必须与本地安装的 `wasm-bindgen` CLI 一致，否则构建直接报错。`pnpm check` 只能拦「生成物整个不见了」（`REQUIRED_GENERATED`），内容是否与 `Cargo.lock` 同步只能靠这次重建。
 
 ---
