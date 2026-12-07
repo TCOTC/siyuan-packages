@@ -27,19 +27,19 @@ catalog:
   # snippets 的编辑器与格式化运行时（会被打包进 index.js）。
   # 这里刻意写精确版本而不是 ^：它们直接进产物，版本漂移会让产物随上游变化。
   "@codemirror/autocomplete": "6.20.4"
-  "@codemirror/commands": "6.11.1"
+  "@codemirror/commands": "6.11.2"
   "@codemirror/lang-css": "6.3.1"
   "@codemirror/lang-javascript": "6.2.5"
   "@codemirror/language": "6.13.1"
-  "@codemirror/search": "6.7.2"
+  "@codemirror/search": "6.7.3"
   "@codemirror/state": "6.7.6"
-  "@codemirror/view": "6.43.15"
-  "@uiw/codemirror-theme-vscode": "4.25.12"
+  "@codemirror/view": "6.44.2"
+  "@uiw/codemirror-theme-vscode": "4.25.13"
   acorn: "8.19.0"
   prettier: "3.10.1"
 
   # 构建工具链
-  vite: "^8.3.8"
+  vite: "^8.4.0"
   vite-plugin-singlefile: "^2.3.4"
   sass: "^1.108.2"
   archiver: "^8.0.0"
@@ -51,10 +51,10 @@ catalog:
   oxfmt: "^0.80.0"
   oxlint: "^1.95.0"
   # 与 engines.node 的最低版本对齐：类型定义了 Node 的 API 面
-  "@types/node": "^26.6.6"
+  "@types/node": "^26.6.11"
 
   # 单元测试：
-  vitest: "^5.1.1"
+  vitest: "^5.1.2"
   # 插件里有直接操作 DOM 的纯函数，用 jsdom 提供 document
   jsdom: "^31.0.1"
 
