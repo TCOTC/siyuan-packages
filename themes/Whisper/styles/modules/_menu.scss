@@ -89,7 +89,7 @@ button {
   display: flex;
   flex-direction: column;
 
-  $order: (copy, split, pin, unpin, tabToWindow, separator_1, close);
+  $order: (copy, split, pin, unpin, tabToWindow, tabToMainWindow, separator_1, close);
 
   @each $id in $order {
     @each $name in $id {
