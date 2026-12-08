@@ -618,7 +618,7 @@ GitHub 也没有「跨仓库生成 notes」的能力，`--notes-start-tag` 只�
 ```text
 ## 更新内容
 
-- <提交标题>（[<短 sha>](https://github.com/<本仓>/commit/<完整 sha>)）
+- <提交标题> ([<短 sha>](https://github.com/<本仓>/commit/<完整 sha>))
 - …（本包上次发布 → HEAD 区间里「本包目录 + 它的 workspace 依赖目录」下的提交，剔除只改清单的提交）
 
 提交历史：https://github.com/<本仓>/commits/<HEAD sha>/<包目录>?since=<本包上次发布提交的日期>

@@ -151,9 +151,9 @@ for line in "${LINES[@]}"; do
   # 括号里显示短哈希，但要链到本仓的完整提交页 —— 正文里只写裸哈希，读者没法一键看到改动。
   # %h 只用于显示，链接用 %H（缩写长度会随仓库规模变化，不保证唯一）。
   if [ -n "$source_repo" ]; then
-    commit_format="- %s（[%h](https://github.com/${source_repo}/commit/%H)）"
+    commit_format="- %s ([%h](https://github.com/${source_repo}/commit/%H))"
   else
-    commit_format="- %s（%h）"
+    commit_format="- %s (%h)"
   fi
   commits=""
   if [ -n "$base" ] && base_sha=$(git rev-parse --verify "${base}^{commit}" 2>/dev/null); then
