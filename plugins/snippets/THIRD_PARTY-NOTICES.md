@@ -6,14 +6,18 @@
 
 | 组件                                                        | 版本                                   | 许可 | 版权                                                                 |
 | ----------------------------------------------------------- | -------------------------------------- | ---- | -------------------------------------------------------------------- |
-| `@codemirror/view` / `state` / `language`                   | 6.43.11 / 6.7.2 / 6.12.4               | MIT  | Copyright (C) 2018-2021 by Marijn Haverbeke and others               |
-| `@codemirror/commands` / `search` / `autocomplete`          | 6.11.0 / 6.7.2 / 6.20.3                | MIT  | 同上                                                                 |
+| `@codemirror/view` / `state` / `language`                   | 6.44.3 / 6.7.6 / 6.13.1                | MIT  | Copyright (C) 2018-2021 by Marijn Haverbeke and others               |
+| `@codemirror/commands` / `search` / `autocomplete`          | 6.11.2 / 6.7.3 / 6.20.4                | MIT  | 同上                                                                 |
 | `@codemirror/lang-javascript` / `lang-css`                  | 6.2.5 / 6.3.1                          | MIT  | 同上                                                                 |
-| `@lezer/common` / `highlight` / `lr` / `javascript` / `css` | 1.5.2 / 1.2.1 / 1.4.10 / 1.5.1 / 1.3.6 | MIT  | Copyright (C) 2018 by Marijn Haverbeke and others                    |
-| `prettier`（standalone 与 estree / meriyah / postcss 插件） | 3.9.10                                 | MIT  | Copyright © James Long and contributors                              |
-| `meriyah`（随 prettier 的 meriyah 插件一起打包）            | 7.1.1                                  | ISC  | Copyright (c) 2019 and later, KFlash and others                      |
-| `acorn`                                                     | 8.18.0                                 | MIT  | Copyright (C) 2012-2022 by various contributors (see AUTHORS)        |
-| `@uiw/codemirror-theme-vscode` / `@uiw/codemirror-themes`   | 4.25.12 / 4.25.12                      | MIT  | 上游包内未附版权行                                                   |
+| `@lezer/common` / `highlight` / `lr` / `javascript` / `css` | 1.5.5 / 1.2.5 / 1.4.12 / 1.5.6 / 1.3.9 | MIT  | Copyright (C) 2018 by Marijn Haverbeke and others                    |
+| `@marijn/find-cluster-break`                                | 1.0.4                                  | MIT  | Copyright (C) 2024 by Marijn Haverbeke                               |
+| `crelt`                                                     | 1.0.7                                  | MIT  | Copyright (C) 2020 by Marijn Haverbeke                               |
+| `style-mod`                                                 | 4.1.4                                  | MIT  | Copyright (C) 2018 by Marijn Haverbeke and others                    |
+| `w3c-keyname`                                               | 2.2.8                                  | MIT  | Copyright (C) 2016 by Marijn Haverbeke and others                    |
+| `prettier`（standalone 与 estree / meriyah / postcss 插件） | 3.10.2                                 | MIT  | Copyright © James Long and contributors                              |
+| `meriyah`（随 prettier 的 meriyah 插件一起打包）            | 7.4.2                                  | ISC  | Copyright (c) 2019 and later, KFlash and others                      |
+| `acorn`                                                     | 8.19.2                                 | MIT  | Copyright (C) 2012-2022 by various contributors (see AUTHORS)        |
+| `@uiw/codemirror-theme-vscode` / `@uiw/codemirror-themes`   | 4.25.14 / 4.25.14                      | MIT  | 上游包内未附版权行                                                   |
 | `@babel/runtime`（仅 `_extends` 辅助函数）                  | 7.29.13                                | MIT  | Copyright (c) 2014-present Sebastian McKenzie and other contributors |
 
 ---
@@ -22,6 +26,9 @@
 
 Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
 Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+Copyright (C) 2024 by Marijn Haverbeke <marijn@haverbeke.berlin>
+Copyright (C) 2020 by Marijn Haverbeke <marijn@haverbeke.berlin>
+Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
 Copyright © James Long and contributors
 Copyright (C) 2012-2022 by various contributors (see AUTHORS)
 Copyright (c) 2014-present Sebastian McKenzie and other contributors
