@@ -22,7 +22,7 @@ catalog:
   # 这样类型面就是我们实际运行的那一代 Electron。
   electron: "45.8.1"
   # install-package 用来给 GitHub API 响应补类型
-  "@octokit/openapi-types": "^29.0.1"
+  "@octokit/openapi-types": "^30.0.0"
 
   # snippets 的编辑器与格式化运行时（会被打包进 index.js）。
   # 这里刻意写精确版本而不是 ^：它们直接进产物，版本漂移会让产物随上游变化。

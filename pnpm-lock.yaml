@@ -40,8 +40,8 @@ catalogs:
       specifier: 1.5.0
       version: 1.5.0
     '@octokit/openapi-types':
-      specifier: ^29.0.1
-      version: 29.0.1
+      specifier: ^30.0.0
+      version: 30.0.0
     '@types/archiver':
       specifier: ^8.0.0
       version: 8.0.0
@@ -427,7 +427,7 @@ importers:
         version: link:../../kit
       '@octokit/openapi-types':
         specifier: 'catalog:'
-        version: 29.0.1
+        version: 30.0.0
       electron:
         specifier: 'catalog:'
         version: 45.8.1
@@ -771,8 +771,8 @@ packages:
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
-  '@octokit/openapi-types@29.0.1':
-    resolution: {integrity: sha512-9qWOMFNxxLokERcms42rU0PTLqQmVs7g5E41TI4mCOxmpFayD1rfC7XxOL55cG9MBZLFlC31BrR37myMKardwg==}
+  '@octokit/openapi-types@30.0.0':
+    resolution: {integrity: sha512-VZOY0h/vR5bE5HBQbZihSshZBYDIaVKhnUqd+4mBpi/1QM/lMdpKf/NU2uX8PnHdRWtUW6LEzOXGJQw37J4KuA==}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -2088,7 +2088,7 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@octokit/openapi-types@29.0.1': {}
+  '@octokit/openapi-types@30.0.0': {}
 
   '@oxc-project/types@0.161.0': {}
 
