@@ -35,7 +35,7 @@ catalog:
   "@codemirror/state": "6.7.6"
   "@codemirror/view": "6.44.3"
   "@uiw/codemirror-theme-vscode": "4.25.14"
-  acorn: "8.19.0"
+  acorn: "8.19.2"
   prettier: "3.10.2"
 
   # 构建工具链
@@ -56,7 +56,7 @@ catalog:
   # 单元测试：
   vitest: "^5.1.2"
   # 插件里有直接操作 DOM 的纯函数，用 jsdom 提供 document
-  jsdom: "^31.1.0"
+  jsdom: "^31.3.0"
 
 allowBuilds:
   # sass 的可选原生依赖，用于 --watch
