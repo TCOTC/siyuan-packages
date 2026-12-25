@@ -192,11 +192,9 @@ async function buildPackage(root: string, command: BuildCommand, rest: string[])
 
   const current = plan(pkg, options, spec.mode);
 
-  // build 前可以放心清空产物目录（源码与产物分离，包里永远是源码）。
-  // dev / sync 不行：产物目录已经链进思源工作空间，是思源正在读取的活目录；
-  // 先清后编的话，一旦编译失败（SCSS 报错、进程 OOM）思源里就只剩一个空主题/空插件。
+  // dev / sync 保留上次产物，避免编译失败时思源读到空目录。
   if (spec.clean) {
-    cleanOutput(current.outDir);
+    cleanOutput(current.outDir, pkg.kind);
   }
 
   if (config) {
@@ -206,16 +204,26 @@ async function buildPackage(root: string, command: BuildCommand, rest: string[])
     console.log(`[${pkg.name}] 已链接 ${result.target} → ${current.outDir}${note}`);
   }
 
+  function copyPackageAssets(): void {
+    copyAssets(pkg, current.outDir);
+    if (options.copy?.length) {
+      copyExtras(pkg, options.copy, current.outDir);
+    }
+  }
+
+  // 思源只处理防抖窗口内最后一次写入。先复制主题资源，让 Sass 最后写 theme.css。
+  if (pkg.kind === "theme") {
+    copyPackageAssets();
+  }
+
   for (const step of current.steps) {
     console.log(`[${pkg.name}] ${step.label}`);
     // 必须串行：多个 pass 写的是同一个产物目录，并发会互相覆盖
     await runStep(step, spec.mode, pkg.name);
   }
 
-  copyAssets(pkg, current.outDir);
-
-  if (options.copy && options.copy.length > 0) {
-    copyExtras(pkg, options.copy, current.outDir);
+  if (pkg.kind !== "theme") {
+    copyPackageAssets();
   }
 
   // 产物 CSS 里指向本包的绝对 url() 补上缓存标签，避免换字体后仍用旧字形。

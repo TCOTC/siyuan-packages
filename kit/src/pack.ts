@@ -1,11 +1,18 @@
 import { ZipArchive } from "archiver";
-import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, copyFileSync, rmSync, globSync, statSync, writeFileSync } from "node:fs";
+import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, copyFileSync, rmSync, globSync, lstatSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import type { CopyPattern } from "./define.ts";
+import type { CopyPattern, PackageKind } from "./define.ts";
 import { collectStaticAssets, writeManifest, type ResolvedPackage } from "./resolve.ts";
 
-/** 构建前清空输出目录。**dev 不要调用**：那时产物目录已经链进思源工作空间，是它正在读取的活目录。 */
-export function cleanOutput(outDir: string): void {
+/** 仅用于 build。主题目录可能已链接到思源，删掉再建会让内核丢失目录监听。 */
+export function cleanOutput(outDir: string, kind: PackageKind): void {
+  // 只清理真实目录的内容。若输出路径本身是链接，沿用原逻辑移除链接，不能清空链接目标。
+  if (kind === "theme" && lstatSync(outDir, { throwIfNoEntry: false })?.isDirectory()) {
+    for (const entry of readdirSync(outDir)) {
+      rmSync(join(outDir, entry), { recursive: true, force: true });
+    }
+    return;
+  }
   rmSync(outDir, { recursive: true, force: true });
 }
 
