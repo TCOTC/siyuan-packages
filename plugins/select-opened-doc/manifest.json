@@ -1,6 +1,6 @@
 {
   "version": "0.3.2",
-  "minAppVersion": "3.8.10-beta.4",
+  "minAppVersion": "3.9.1-beta.8",
   "disabledInPublish": false,
   "displayName": {
     "default": "Select Opened Doc",

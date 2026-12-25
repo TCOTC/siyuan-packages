@@ -8,8 +8,11 @@
     &:hover {
       background-color: var(--b3-theme-primary);
     }
+  }
 
-    // 按钮颜色：深底浅字的反色气泡，两种模式下都与图像内容保持对比
+  // 3.9.1 的浅色提示改用深色文字，工具栏和右上角关闭按钮仍需浅色图标。
+  .viewer-toolbar,
+  .viewer-button {
     html[data-theme-mode="light"] & {
       --b3-tooltips-background: var(--b3-theme-on-background);
       --b3-tooltips-color: var(--b3-theme-background-light);

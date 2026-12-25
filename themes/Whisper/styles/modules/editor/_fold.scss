@@ -56,8 +56,8 @@ html {
     }
   }
 
-  // 给非列表项块添加背景
-  &:not(.li) {
+  // 提示块折叠后保留完整标题和移动端展开按钮，不叠加条纹或降低透明度。
+  &:not(.li, .callout) {
     background-color: var(--b3-protyle-code-background);
     background-image: var(--wh-fold-background-image);
     background-size: var(--wh-fold-background-image-size);
@@ -90,11 +90,13 @@ html {
     }
   }
 
-  // 提示块
+  // 兼容仍会给折叠提示块套用单行截断的旧版思源。
   &.callout {
+    display: flex;
     height: unset !important;
+    opacity: 1;
 
-    .callout-content {
+    > .callout-content {
       display: none;
     }
   }

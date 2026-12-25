@@ -20,6 +20,11 @@
       // 卡片比在线集市更宽，避免操作栏按钮换行
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
 
+      // 自定义排序按上下键或卡片的上下半区移动，单列让视觉顺序和插入位置一致。
+      &[data-custom-order="true"][data-filtered="false"] {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       // 操作栏由思源原生的两行网格排在名称・描述下方，主题不再绝对定位，避免与描述重叠
       .b3-card__info {
         white-space: nowrap; // 名称・描述一行显示，卡片高度更整齐
@@ -91,7 +96,7 @@ $bazaar-blob-steps: 8;
 // 相邻光斑互相渗透，整片才能连成一片雾。
 // 色标只有透明度不同，各级透明度在编译期算好，产物里就是纯 rgba()。
 @function bazaar-blob($color) {
-  $peak: color.alpha($color);
+  $peak: color.channel($color, "alpha");
   $stops: "";
   @for $i from 0 through $bazaar-blob-steps {
     $t: math.div($i, $bazaar-blob-steps);

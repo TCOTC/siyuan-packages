@@ -140,7 +140,7 @@
   "feedbackIssueButton": "開啟 GitHub",
   "ignoreNoticeButtonAriaLabel": "在插件設定中可以重新開啟該通知",
   "noLongerShow": "不再提示",
-  "reloadUIAfterModifyJS": "修改 JS 代碼片段後需重新載入介面才能保證生效 ${ignoreNoticeButton}",
+  "reloadUIAfterModifyJS": "修改 JS 代碼片段後需重新載入介面才能保證生效",
   "reloadUIAfterModifyJSNotice": "通知：修改 JS 代碼片段",
   "reloadUIAfterModifyJSNoticeDescription": "修改 JS 代碼片段後需重新載入介面才能保證生效，可以在插件的代碼片段管理選單中點擊「重新載入介面」按鈕，或者在 <span class='ariaLabel' data-action='settingsKeymap' aria-label='點擊跳轉' data-position='north' style='cursor: pointer; color: var(--b3-theme-primary);'>[設定 - 快速鍵]</span> 中給「重新載入介面」操作綁定快速鍵",
   "reloadUIAfterModifyJSNoticeDescriptionMobile": "修改 JS 代碼片段後需重新載入介面才能保證生效，可以在插件的代碼片段管理選單中點擊「重新載入介面」按鈕",

@@ -140,7 +140,7 @@
   "feedbackIssueButton": "Open GitHub",
   "ignoreNoticeButtonAriaLabel": "this notice can be re-enabled in plugin settings",
   "noLongerShow": "Don't show again",
-  "reloadUIAfterModifyJS": "Modifying JS snippets requires reloading the interface to ensure that the changes take effect ${ignoreNoticeButton}",
+  "reloadUIAfterModifyJS": "Modifying JS snippets requires reloading the interface to ensure that the changes take effect",
   "reloadUIAfterModifyJSNotice": "Notice: Modifying JS snippets",
   "reloadUIAfterModifyJSNoticeDescription": "Modifying JS snippets requires reloading the interface to ensure that the changes take effect, you can click the \"Reload UI\" button in the plugin's top bar menu, or bind the \"Reload UI\" operation to a shortcut in <span class='ariaLabel' data-action='settingsKeymap' aria-label='click to jump' data-position='north' style='cursor: pointer; color: var(--b3-theme-primary);'>[Settings - Shortcuts]</span>",
   "reloadUIAfterModifyJSNoticeDescriptionMobile": "Modifying JS snippets requires reloading the interface to ensure that the changes take effect, you can click the \"Reload UI\" button in the plugin's top bar menu",

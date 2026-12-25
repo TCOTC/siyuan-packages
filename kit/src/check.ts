@@ -400,7 +400,7 @@ function checkBuildConfig(pkg: ResolvedPackage, push: (message: string) => void)
  * 思源用 BCP 47 作为 locale 标识（siyuan 仓库 `kernel/util/lang.go` 的 LangLegacyToBCP47）。
  * 下划线写法只是回退链里的兼容分支，不应出现在新代码里。
  */
-const BCP47_LOCALES = new Set(["zh-CN", "zh-TW", "en", "de", "fr", "es", "pt-BR", "it", "ja", "ko", "ru", "uk", "pl", "nl", "ar", "he", "hi", "id", "th", "tr", "sk", "sr"]);
+const BCP47_LOCALES = new Set(["zh-CN", "zh-TW", "en", "de", "fr", "es", "pt-BR", "it", "ja", "ko", "ru", "uk", "pl", "nl", "ar", "he", "hi", "id", "th", "tr", "sk", "sr", "sv"]);
 
 /** 清单里所有「key 是 locale」的对象字段。 */
 const LOCALE_FIELDS = ["displayName", "description", "readme", "title"] as const;

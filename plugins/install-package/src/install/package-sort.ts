@@ -1,17 +1,17 @@
 /**
  * 按思源集市的「已下载」排序配置排列包
  *
- * 规则与思源集市页一致，取值含义见 `installedPackages.bazaarSortValue`：
- * 0 默认（沿用内核顺序）、1/2 安装时间降/升、3/4 更新时间降/升、5/6 已启用/已禁用优先。
+ * 0 默认（沿用内核顺序）、1/2 安装时间降/升、3/4 更新时间降/升、5/6 已启用/已禁用优先、7 自定义。
  *
- * 5、6 只对插件有意义（其它类型没有启用状态），由调用方按 `supportsEnabledSort` 声明；
- * 取值超出已知范围时保持内核顺序，便于思源日后新增排序方式而不致错乱。
+ * 5、6、7 只对插件有意义。取值超出已知范围时保持内核顺序。
  *
  * 只依赖这几个字段，因此不引用 `InstalledPackage`、也不触碰 window，可直接测试
  */
 
 /** 排序用到的字段；与 `InstalledPackage` 结构兼容 */
 export interface SortablePackage {
+  /** 包名，与集市的 pluginOrder 逐字符匹配 */
+  name: string;
   /** 安装时间（Unix 毫秒）；取不到时为 0 */
   installTime: number;
   /** 内容最近一次变更时间（Unix 毫秒）；取不到时为 0 */
@@ -24,17 +24,18 @@ export interface SortablePackage {
 const MISSING_TIME = 1;
 
 /**
- * 按集市排序配置排列；返回新数组（取值 0 或未知时原样返回传入的数组）
- *
- * 并列时保持原相对顺序（用原下标兜底），使排序结果稳定
+ * 不改变输入数组。无需排序时直接返回原数组，并列时保持原相对顺序。
  */
-export function sortPackagesByBazaarOrder<T extends SortablePackage>(sortValue: string, packages: T[], options: { supportsEnabledSort: boolean }): T[] {
-  let value = sortValue;
-  if (!options.supportsEnabledSort && (value === "5" || value === "6")) {
-    value = "0";
-  }
-  if (value === "0") {
+export function sortPackagesByBazaarOrder<T extends SortablePackage>(value: string, packages: T[], options: { isPlugin: boolean; pluginOrder?: unknown }): T[] {
+  if (value === "0" || (!options.isPlugin && ["5", "6", "7"].includes(value))) {
     return packages;
+  }
+  if (value === "7") {
+    const order = options.pluginOrder;
+    if (!Array.isArray(order) || !order.length) return packages;
+    const positions = new Map(order.map((name, index) => [name, index]));
+    // 新安装的插件统一排在末尾，稳定排序保留它们在内核列表中的相对顺序。
+    return [...packages].sort((a, b) => (positions.get(a.name) ?? order.length) - (positions.get(b.name) ?? order.length));
   }
   const indexed = packages.map((pkg, index) => ({ pkg, index }));
   const byTime = (field: "installTime" | "updateTime", descending: boolean): T[] =>

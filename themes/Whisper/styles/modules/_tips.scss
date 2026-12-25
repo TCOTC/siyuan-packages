@@ -3,10 +3,6 @@
 // ————————————————————右上角消息————————————————————
 
 .b3-snackbar__content {
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  outline-offset: -1px;
-  color: var(--b3-tooltips-color);
-
   a {
     color: var(--b3-protyle-inline-link-color);
   }
@@ -14,26 +10,15 @@
   .b3-snackbar--error & {
     padding-left: 30px;
 
-    &::after {
-      left: 6px;
-    }
-
-    // 需要点击才能关闭的消息 https://ld246.com/article/1739431983843
+    // 常驻错误消息里的提示和操作按钮均继承正文色。
     &--close {
-      color: var(--b3-theme-on-primary);
-      background-color: var(--b3-theme-secondary);
+      background-color: var(--b3-card-error-background);
     }
-  }
-
-  // 关闭按钮被本主题隐藏，抵消原生为按钮预留的右边距，与左边距保持对称
-  &--close {
-    padding-right: 8px;
   }
 }
 
-// 隐藏关闭按钮
-.b3-snackbar__close {
-  display: none;
+.b3-snackbar__error {
+  left: 6px;
 }
 
 // ————————————————————伪元素提示————————————————————
@@ -63,13 +48,6 @@
   }
 }
 
-// NOTE 伪元素提示和悬浮提示统一样式、渐变动画
-.b3-tooltips::after,
-.b3-tooltips:hover::after {
-  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  outline-offset: -1px;
-}
 .b3-tooltips:hover::after {
   animation-name: tooltipFadeIn;
   animation-duration: 100ms; // 动画过渡时间
@@ -82,9 +60,6 @@
 // ————————————————————悬浮提示————————————————————
 
 .tooltip {
-  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  outline-offset: -1px;
   animation-name: tooltipFadeIn;
   animation-duration: 100ms; // 动画过渡时间
   animation-delay: 400ms; // 延迟显示动画

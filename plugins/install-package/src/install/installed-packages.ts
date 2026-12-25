@@ -83,27 +83,15 @@ const BAZAAR_SORT_KEY: Record<KernelPackageType, string> = {
 };
 
 /**
- * 读取思源集市「已下载」列表的排序方式
- *
- * 思源把这个偏好存在本地存储（`local-bazaar`）而非接口响应里，取值：0 默认、1 安装时间降序、
- * 2 安装时间升序、3 更新时间降序、4 更新时间升序、5 已启用优先、6 已禁用优先（后两者只对插件有意义）
- */
-function bazaarSortValue(kernelType: KernelPackageType): string {
-  const storage = window.siyuan.storage?.[Constants.LOCAL_BAZAAR] as Record<string, unknown> | undefined;
-  const value = storage?.[BAZAAR_SORT_KEY[kernelType]];
-  return typeof value === "string" ? value : "0";
-}
-
-/**
- * 按思源集市的排序配置排列某一类型的已安装包
- *
- * 排序规则见 `packageSort`，这里只负责读出该类型的排序配置并声明它是否支持「启用优先」。
- * 返回新数组，不改动传入的列表
+ * 读取集市「已下载」的本地偏好。3.9.1 起插件可自定义顺序，pluginOrder 存的是包名。
+ * 见 siyuan 仓库 `app/src/config/bazaar.ts` 的 _sortDownloadedPackages。
  */
 export function sortInstalledPackages(kernelType: KernelPackageType, packages: InstalledPackage[]): InstalledPackage[] {
-  return sortPackagesByBazaarOrder(bazaarSortValue(kernelType), packages, {
-    // 只有插件有启用状态
-    supportsEnabledSort: kernelType === "plugins",
+  const storage = window.siyuan.storage?.[Constants.LOCAL_BAZAAR] as Record<string, unknown> | undefined;
+  const value = storage?.[BAZAAR_SORT_KEY[kernelType]];
+  return sortPackagesByBazaarOrder(typeof value === "string" ? value : "0", packages, {
+    isPlugin: kernelType === "plugins",
+    pluginOrder: storage?.pluginOrder,
   });
 }
 

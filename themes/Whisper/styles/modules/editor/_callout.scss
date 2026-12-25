@@ -1,22 +1,47 @@
 // 提示块
 
 .protyle-wysiwyg .callout {
+  // 每层提示块重新指定颜色，避免外层的类型影响嵌套标题。
+  --wh-callout-color: var(--b3-callout-note);
+  &[data-subtype="TIP"] {
+    --wh-callout-color: var(--b3-callout-tip);
+  }
+  &[data-subtype="IMPORTANT"] {
+    --wh-callout-color: var(--b3-callout-important);
+  }
+  &[data-subtype="WARNING"] {
+    --wh-callout-color: var(--b3-callout-warning);
+  }
+  &[data-subtype="CAUTION"] {
+    --wh-callout-color: var(--b3-callout-caution);
+  }
+
   padding: 0;
   color: var(--b3-theme-on-background);
   background-color: transparent;
-  border: 1px solid var(--b3-callout-note);
+  border: 1px solid var(--wh-callout-color);
 
-  .callout-info {
+  > .callout-info {
     margin: 0;
     padding: 0;
-    border-radius: var(--b3-border-radius) var(--b3-border-radius) 0 0;
-    background-color: rgba(from var(--b3-callout-note) r g b / 0.2);
+    // 底色按整个提示块的外框绘制，只显示标题区域。展开时下圆角自然落在裁剪区域外。
+    clip-path: inset(0);
 
-    .callout-icon {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: var(--b3-border-radius);
+      background-color: rgba(from var(--wh-callout-color) r g b / 0.2);
+    }
+
+    > .callout-icon {
       margin: calc((1.625em - 1.2em) / 2);
     }
 
-    .callout-title {
+    > .callout-title {
       margin-left: 0;
       transition: unset;
       color: var(--b3-theme-on-background);
@@ -24,42 +49,18 @@
     }
   }
 
-  &[data-subtype="TIP"] {
-    border: 1px solid var(--b3-callout-tip);
-
-    .callout-info {
-      background-color: rgba(from var(--b3-callout-tip) r g b / 0.2);
-    }
-  }
-  &[data-subtype="IMPORTANT"] {
-    border: 1px solid var(--b3-callout-important);
-
-    .callout-info {
-      background-color: rgba(from var(--b3-callout-important) r g b / 0.2);
-    }
-  }
-  &[data-subtype="WARNING"] {
-    border: 1px solid var(--b3-callout-warning);
-
-    .callout-info {
-      background-color: rgba(from var(--b3-callout-warning) r g b / 0.2);
-    }
-  }
-  &[data-subtype="CAUTION"] {
-    border: 1px solid var(--b3-callout-caution);
-
-    .callout-info {
-      background-color: rgba(from var(--b3-callout-caution) r g b / 0.2);
-    }
-  }
-
   &::before {
     display: none;
   }
 
-  .callout-content {
+  > .callout-content {
     padding: 4px;
     color: var(--b3-theme-on-background);
     background-color: transparent;
+
+    // 尚无子块时不留白，插入空段落后即恢复正文间距。
+    &:empty {
+      padding: 0;
+    }
   }
 }

@@ -276,6 +276,14 @@ describe("共用清单", () => {
 });
 
 describe("locale", () => {
+  it("思源 3.9.1 的瑞典语 sv 可用于清单、README 和插件文案", () => {
+    const fixture = repo();
+    const dir = addPackage(fixture, "plugin", "move-doc", { manifest: { displayName: { default: "Move", sv: "Flytta" } } });
+    fixture.write(`${dir}/README.sv.md`, "Flytta dokument");
+    fixture.write(`${dir}/src/i18n/sv.json`, "{}");
+    expectClean(fixture);
+  });
+
   it("清单 key 用下划线写法", () => {
     const fixture = repo();
     addPackage(fixture, "plugin", "move-doc", { manifest: { displayName: { default: "x", zh_CN: "中文" } } });

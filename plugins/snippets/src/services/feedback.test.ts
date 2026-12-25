@@ -28,7 +28,7 @@ describe("FeedbackService", () => {
     plugin = createFakePlugin();
     service = new FeedbackService(plugin);
     // 统一提供 i18n 文案与开关键（reloadUIAfterModifyJS + Notice）
-    plugin.i18n.reloadUIAfterModifyJS = "JS 已修改 ${ignoreNoticeButton}";
+    plugin.i18n.reloadUIAfterModifyJS = "JS 已修改";
     plugin.i18n.noLongerShow = "不再提示";
     plugin.i18n.ignoreNoticeButtonAriaLabel = "不再提示此消息";
     plugin.config.reloadUIAfterModifyJSNotice = true;
@@ -53,27 +53,30 @@ describe("FeedbackService", () => {
       expect(timeout).toBe(4000);
       expect(type).toBe("info");
       expect(id).toBe("snippets-reloadUIAfterModifyJS");
-      // “不再提示”按钮已嵌入消息文案
-      expect(message as string).toContain("jscm-snackbar-ignore-notice-button");
+      const container = document.createElement("div");
+      container.innerHTML = message as string;
+      expect(container.querySelector(".b3-snackbar__actions > span")?.textContent).toBe("JS 已修改");
+      expect(container.querySelector(".b3-snackbar__actions > button.b3-button--snackbar.b3-snackbar__action")?.textContent).toBe("不再提示");
     });
 
     it("点击“不再提示”按钮调用 disableNotification 并阻止冒泡", () => {
-      service.showNotification("reloadUIAfterModifyJS");
-      // 在 DOM 中装配与 showMessage 约定 id 一致的消息容器
       const container = document.createElement("div");
       container.className = "b3-snackbar";
-      container.dataset.id = "snippets-reloadUIAfterModifyJS";
-      container.innerHTML = '<button class="jscm-snackbar-ignore-notice-button">不再提示</button>';
       document.body.appendChild(container);
+      showMessageMock.mockImplementationOnce((message, _timeout, _type, id) => {
+        container.dataset.id = id;
+        container.innerHTML = message;
+        return id;
+      });
       service.showNotification("reloadUIAfterModifyJS");
 
       const button = container.querySelector("button") as HTMLButtonElement;
-      const stopPropagation = vi.fn();
-      button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      // jsdom 的 dispatchEvent 会自行处理冒泡，这里直接验证监听器内对 disableNotification 的调用
+      const onClick = vi.fn();
+      container.addEventListener("click", onClick);
+      button.click();
       expect(plugin.configService.disableNotification).toHaveBeenCalledWith("reloadUIAfterModifyJS");
-      void stopPropagation;
-      document.body.innerHTML = "";
+      expect(onClick).not.toHaveBeenCalled();
+      container.remove();
     });
   });
 

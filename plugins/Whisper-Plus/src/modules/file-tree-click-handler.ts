@@ -12,6 +12,7 @@ import { waitForElement } from "../utils";
  * 上游类型包里没有导出这个控制器，只按这里用到的成员收窄。
  */
 interface IDocTreeModel {
+  pinnedDocs?: { clearSelection: () => void };
   docTree?: {
     clearSelection: () => void;
     /** 用户交互版本号：选中与展开/收起都会递增 */
@@ -83,7 +84,8 @@ export class FileTreeClickHandler {
     }
 
     // 在原生监听器处理之前记下交互版本：点击笔记本标题会先选中、再展开/收起，两者都会推高它
-    const tree = (getModelByDockType("file") as IDocTreeModel | undefined)?.docTree;
+    const file = getModelByDockType("file") as IDocTreeModel | undefined;
+    const tree = file?.docTree;
     const before = tree?.interactionVersion;
     const token = ++this.clearToken;
 
@@ -93,6 +95,8 @@ export class FileTreeClickHandler {
     if (notebook) {
       this.holdBackground(notebook, token);
     } else {
+      // 3.9.1 的置顶区可独立滚动。选中笔记本会由思源清除置顶选区，点击空白则需单独清除。
+      file?.pinnedDocs?.clearSelection();
       // 点击空白处：压住的高亮转交给本次清选中，避免提前撤下来闪一帧
       this.takeOverBackground(token);
     }

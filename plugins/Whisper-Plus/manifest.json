@@ -1,6 +1,6 @@
 {
   "version": "1.0.4",
-  "minAppVersion": "3.8.10-alpha.1",
+  "minAppVersion": "3.9.1-beta.8",
   "disabledInPublish": true,
   "displayName": {
     "default": "Whisper+",

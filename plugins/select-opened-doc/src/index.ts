@@ -206,34 +206,6 @@ export default class SelectOpenedDocPlugin extends Plugin {
   // mousedown mouseup 跟 click 冲突了，导致触发两次，所以不使用
 
   /**
-   * 定位当前打开的文档，不展开其子文档
-   */
-  private locateOpenedDoc = (notebookId: string, path: string) => {
-    const file = getModelByDockType("file") as {
-      selectItem: (notebookId: string, filePath: string) => Promise<HTMLElement | undefined>;
-    };
-    if (!file?.selectItem) {
-      return;
-    }
-    return file.selectItem(notebookId, path);
-  };
-
-  /**
-   * 折叠文档树中的全部节点。
-   * 文档树是扁平虚拟列表，只有原生控制器知道折叠状态，直接改 DOM 不会被树模型感知。
-   */
-  private collapseAllDocTree = () => {
-    const docTree = (
-      getModelByDockType("file") as
-        | {
-            docTree?: { collapseAll: () => void };
-          }
-        | undefined
-    )?.docTree;
-    docTree?.collapseAll();
-  };
-
-  /**
    * 折叠文档树
    * @param type 折叠定位的方式
    */
@@ -246,10 +218,22 @@ export default class SelectOpenedDocPlugin extends Plugin {
       return;
     }
 
-    if ([this.data[STORAGE_NAME].desktopFoldKey, this.data[STORAGE_NAME].mobileFoldKey].includes(type)) {
-      // 折叠全部节点，随后定位会自动展开当前文档的路径
-      this.collapseAllDocTree();
+    const file = getModelByDockType("file") as
+      | {
+          selectItem: (notebookId: string, filePath: string) => Promise<HTMLElement | undefined>;
+          pinnedDocs?: { collapse: () => void };
+          docTree?: { collapseAll: () => void };
+        }
+      | undefined;
+    if (!file?.selectItem) {
+      return;
     }
-    void this.locateOpenedDoc(notebookId, path);
+    if ([this.data[STORAGE_NAME].desktopFoldKey, this.data[STORAGE_NAME].mobileFoldKey].includes(type)) {
+      // 与 siyuan 仓库 Files / MobileFiles 的折叠按钮一致，置顶区有独立的展开状态。
+      file.pinnedDocs?.collapse();
+      file.docTree?.collapseAll();
+    }
+    // 定位只展开当前文档的祖先。
+    void file.selectItem(notebookId, path);
   };
 }

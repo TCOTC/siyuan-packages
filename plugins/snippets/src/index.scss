@@ -558,11 +558,6 @@ div[data-key="jcsm-setting-dialog"] {
   }
 }
 
-.jscm-snackbar-ignore-notice-button {
-  float: right;
-  padding: 1px 6px;
-  font-size: 12px;
-}
 // Gist 导入 / 发布对话框（data-key 前缀 jcsm-gist-）
 // 结构与设置对话框同构：正文整块放原生 .b3-dialog__content（原生 CSS 保证 flex:1 + overflow，
 // 使整块正文统一滚动、底部 .b3-dialog__action 固定），不依赖自定义 flex 高度链，

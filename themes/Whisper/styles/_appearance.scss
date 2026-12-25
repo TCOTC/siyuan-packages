@@ -161,6 +161,9 @@ html {
   // --b3-list-icon-hover: 列表图标按钮 hover 背景
   --b3-tooltips-background: var(--b3-body-background); // tooltip / snackbar 背景
   --b3-tooltips-color: var(--b3-theme-on-background); // tooltip 字色
+  --b3-tooltips-second-color: var(--b3-theme-on-surface);
+  --b3-tooltips-link-color: var(--b3-protyle-inline-link-color);
+  --b3-tooltips-shadow: 0 0 0 1px var(--b3-config-divider), 0 2px 6px rgba(0, 0, 0, 0.1);
 
   // 卡片背景（主题特有，影响页签 pin、av 属性色块）
   --b3-card-error-color: #{fn.to-rgb(fn.theme-get($colors, b3-card-error-color))};

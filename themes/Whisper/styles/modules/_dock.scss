@@ -4,7 +4,8 @@
 @use "toolbar" as toolbar;
 @use "status" as status;
 
-.file-tree > .fn__flex-1 {
+.file-tree > .fn__flex-1,
+.file-tree > .file-tree__pins--fixed [data-pin-list] {
   scrollbar-gutter: stable;
 
   & > .b3-list .b3-list-item {

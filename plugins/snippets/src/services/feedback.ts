@@ -2,6 +2,7 @@
 // 职责：showNotification（仅弹出设置中存在的通知，含"不再提示"按钮）；showErrorMessage（错误提示）。
 // 通知开关等配置存于插件 config 对象对应字段（含 *Notice 通知开关，键与 configItems 条目一致）。
 import { showMessage } from "siyuan";
+import { escapeHtml } from "siyuan-html-safety";
 import { PLUGIN_NAME } from "../utils";
 import type PluginSnippets from "../index";
 
@@ -23,15 +24,17 @@ export class FeedbackService {
    */
   showNotification(messageI18nKey: string, timeout: number | undefined = undefined) {
     if ((this.plugin.config as any)[messageI18nKey + "Notice"] && this.plugin.i18n[messageI18nKey]) {
-      // 该通知选项开启且 i18n 键存在 → 弹出通知
-      const ignoreNoticeButton = `<button class='jscm-snackbar-ignore-notice-button b3-button ariaLabel' aria-label='${this.plugin.i18n.ignoreNoticeButtonAriaLabel}'>${this.plugin.i18n.noLongerShow}</button>`;
-      const message = this.plugin.i18n[messageI18nKey].replace("${ignoreNoticeButton}", ignoreNoticeButton);
+      // 与 siyuan 仓库 app/src/dialog/messageAction.ts 一致，长文案与操作按钮可分行。
+      const { i18n } = this.plugin;
+      const message = `<div class="b3-snackbar__actions"><span>${escapeHtml(i18n[messageI18nKey])}</span>
+<button type="button" class="b3-button b3-button--snackbar b3-button--snackbar-emphasis b3-button--wrap b3-snackbar__action ariaLabel"
+aria-label="${escapeHtml(i18n.ignoreNoticeButtonAriaLabel)}">${escapeHtml(i18n.noLongerShow)}</button></div>`;
       const messageId = PLUGIN_NAME + "-" + messageI18nKey;
       // 传入 messageId 参数之后，反复弹出相同的消息时，不会关闭上一个消息再弹出新消息
       showMessage(message, timeout, "info", messageId);
       // “不再提示”按钮绑定（原为内联 onclick 调 window.siyuan.jcsm.disableNotification 全局，
       // 收敛后改为元素事件绑定——按钮随消息容器同生共死，无需全局函数；容器 id 由 showMessage 保证）
-      const button = document.querySelector(`.b3-snackbar[data-id="${messageId}"] .jscm-snackbar-ignore-notice-button`) as HTMLButtonElement | null;
+      const button = document.querySelector<HTMLButtonElement>(`.b3-snackbar[data-id="${messageId}"] .b3-snackbar__action`);
       button?.addEventListener("click", (event) => {
         event.stopPropagation();
         this.plugin.configService.disableNotification(messageI18nKey);
