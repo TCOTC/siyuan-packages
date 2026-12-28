@@ -73,14 +73,14 @@ catalogs:
       specifier: 3.10.2
       version: 3.10.2
     sass:
-      specifier: ^1.109.0
-      version: 1.109.0
+      specifier: ^2.2.0
+      version: 2.2.0
     siyuan:
       specifier: 1.3.0
       version: 1.3.0
     typescript:
-      specifier: ^6.0.3
-      version: 6.0.3
+      specifier: ^7.1.2
+      version: 7.1.2
     vite:
       specifier: ^8.4.2
       version: 8.4.2
@@ -109,7 +109,7 @@ importers:
         version: 1.97.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   kit:
     dependencies:
@@ -118,13 +118,13 @@ importers:
         version: 8.0.0(bare-buffer@3.7.1)
       sass:
         specifier: 'catalog:'
-        version: 1.109.0
+        version: 2.2.0
       vite:
         specifier: 'catalog:'
-        version: 8.4.2(@types/node@26.6.12)(sass@1.109.0)
+        version: 8.4.2(@types/node@26.6.12)(sass@2.2.0)
       vite-plugin-singlefile:
         specifier: 'catalog:'
-        version: 2.3.4(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
+        version: 2.3.4(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0))
     devDependencies:
       '@types/archiver':
         specifier: 'catalog:'
@@ -134,10 +134,10 @@ importers:
         version: 26.6.12
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0))
 
   libs/custom-tab:
     devDependencies:
@@ -146,19 +146,19 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   libs/emoji-font:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   libs/html-safety:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -167,13 +167,13 @@ importers:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   libs/kernel-client:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -185,7 +185,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -194,7 +194,7 @@ importers:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -203,7 +203,7 @@ importers:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -215,7 +215,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -226,7 +226,7 @@ importers:
     devDependencies:
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -253,7 +253,7 @@ importers:
         version: link:../../libs/version-compare
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/code-languages:
     devDependencies:
@@ -265,7 +265,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/code-recognition:
     devDependencies:
@@ -277,7 +277,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -295,7 +295,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vconsole:
         specifier: workspace:*
         version: link:../../libs/vconsole
@@ -310,7 +310,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/flomo-web:
     devDependencies:
@@ -328,7 +328,7 @@ importers:
         version: link:../../libs/html-safety
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/fullscreen:
     devDependencies:
@@ -340,7 +340,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/heatmap:
     devDependencies:
@@ -361,7 +361,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -385,7 +385,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -418,7 +418,7 @@ importers:
         version: link:../../libs/kernel-client
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/install-package:
     devDependencies:
@@ -463,7 +463,7 @@ importers:
         version: link:../../libs/version-compare
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -478,7 +478,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/scroll-zoom:
     devDependencies:
@@ -490,7 +490,7 @@ importers:
         version: 1.3.0
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/select-opened-doc:
     devDependencies:
@@ -505,7 +505,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/siyuan-plugin-openmoji-emoji:
     devDependencies:
@@ -520,7 +520,7 @@ importers:
         version: link:../../libs/emoji-font
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/siyuan-ttf-HarmonyOS_Sans_SC-and-Twemoji:
     devDependencies:
@@ -535,7 +535,7 @@ importers:
         version: link:../../libs/emoji-font
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/siyuan-ttf-LXGWWenKaiGB-and-Twemoji:
     devDependencies:
@@ -550,7 +550,7 @@ importers:
         version: link:../../libs/emoji-font
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/snippets:
     devDependencies:
@@ -610,7 +610,7 @@ importers:
         version: link:../../libs/topbar-menu
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0))
@@ -631,7 +631,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   plugins/top-bar-text:
     devDependencies:
@@ -646,7 +646,7 @@ importers:
         version: link:../../libs/plugin-env
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
   themes/Whisper:
     devDependencies:
@@ -670,7 +670,7 @@ importers:
         version: link:../../libs/i18n-types
       typescript:
         specifier: 'catalog:'
-        version: 6.0.3
+        version: 7.1.2
 
 packages:
 
@@ -1228,6 +1228,132 @@ packages:
   '@types/readdir-glob@1.1.5':
     resolution: {integrity: sha512-raiuEPUYqXu+nvtY2Pe8s8FEmZ3x5yAH4VkLdihcPdalvsHltomrRC9BzuStrJ9yk06470hS0Crw0f1pXqD+Hg==}
 
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [ppc64]
+    os: [aix]
+
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [freebsd]
+
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm]
+    os: [linux]
+
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
+    engines: {node: '>=16.20.0'}
+    cpu: [loong64]
+    os: [linux]
+
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [mips64el]
+    os: [linux]
+
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
+    engines: {node: '>=16.20.0'}
+    cpu: [ppc64]
+    os: [linux]
+
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [s390x]
+    os: [linux]
+
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [netbsd]
+
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [openbsd]
+
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [openbsd]
+
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [sunos]
+
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
+
   '@uiw/codemirror-theme-vscode@4.25.14':
     resolution: {integrity: sha512-oznAbYEvvsI1eFfxYK+tUylvkvohzyUtmioeuPG0kQCUeOH3r1eYhvFuUDwD7BS55z/sU7k6fJlFY2zdXNKG2A==}
 
@@ -1709,6 +1835,11 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
+  sass@2.2.0:
+    resolution: {integrity: sha512-+siJGE7GCLFbsU2n1E0QsqE0qwCqDRFTkCV12yfjTvHGT5i/n5GRYQia+IdbSQgKmAi6kxiZbd9ePPKqPA2RkA==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
+
   saxes@6.0.0:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
@@ -1720,10 +1851,6 @@ packages:
 
   siyuan@1.3.0:
     resolution: {integrity: sha512-NiHoCjRzny3XXcYW9A0ae2UoVnN736gQ2L+woO4vHhAzLvPo/+la++Gpstmq/dmDUwAuh4eZMq+GuLOZ3Ak2Yg==}
-
-  source-map-js@1.2.2:
-    resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
-    engines: {node: '>=0.10.0'}
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -1789,9 +1916,9 @@ packages:
     resolution: {integrity: sha512-BcDSDW+SIGWVOns1Zm6Yg91q9AEj7eaID0QDY9oIqJD1A8dscNwMcl9Sms2DeuWCNov1X0/oXanHGYQBSLwZsg==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
+    engines: {node: '>=16.20.0'}
     hasBin: true
 
   undici-types@7.24.6:
@@ -1922,10 +2049,6 @@ packages:
   whatwg-mimetype@5.0.0:
     resolution: {integrity: sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw==}
     engines: {node: '>=20'}
-
-  whatwg-url@17.3.1:
-    resolution: {integrity: sha512-PjZzw+QY5MEyuQkR+i/QYIEUk7/27xBTibgmox/azhKrvn/UzcZrIIE3JvLl7KHCD3LmIvUmkbvdLlSbyLRbLw==}
-    engines: {node: ^22.14.0 || >=24.0.0}
 
   whatwg-url@17.3.2:
     resolution: {integrity: sha512-geKklwTwLAni5atRuPoIyfEM4UnKir8/tK6UuloFwdtsZzf/7AHzqlKg0CAuY+ofhevq26WEub66RWVn9TTAAg==}
@@ -2341,6 +2464,69 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-android-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-darwin-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-arm@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-loong64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-s390x@7.1.2':
+    optional: true
+
+  '@typescript/typescript-linux-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-sunos-x64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.1.2':
+    optional: true
+
   '@uiw/codemirror-theme-vscode@4.25.14(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)':
     dependencies:
       '@babel/runtime': 7.29.13
@@ -2365,6 +2551,15 @@ snapshots:
       magic-string: 1.4.5
     optionalDependencies:
       vite: 8.4.2(@types/node@26.6.12)(sass@1.109.0)
+
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0))':
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@vitest/spy': 5.1.2
+      estree-walker: 3.0.3
+      magic-string: 1.4.5
+    optionalDependencies:
+      vite: 8.4.2(@types/node@26.6.12)(sass@2.2.0)
 
   '@vitest/spy@5.1.2': {}
 
@@ -2484,7 +2679,7 @@ snapshots:
   data-urls@8.0.0:
     dependencies:
       whatwg-mimetype: 5.0.0
-      whatwg-url: 17.3.1
+      whatwg-url: 17.3.2
     transitivePeerDependencies:
       - '@noble/hashes'
 
@@ -2801,7 +2996,16 @@ snapshots:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.1.9
-      source-map-js: 1.2.2
+      source-map-js: 1.3.0
+    optionalDependencies:
+      '@parcel/watcher': 2.6.0
+    optional: true
+
+  sass@2.2.0:
+    dependencies:
+      chokidar: 5.0.0
+      immutable: 5.1.9
+      source-map-js: 1.3.0
     optionalDependencies:
       '@parcel/watcher': 2.6.0
 
@@ -2816,8 +3020,6 @@ snapshots:
       '@dop251/types-goja_nodejs-buffer': 0.0.0-20261204204235-85041cb04762
       '@dop251/types-goja_nodejs-global': 0.0.0-20261204204235-85041cb04762
       '@dop251/types-goja_nodejs-url': 0.0.0-20261204204235-85041cb04762
-
-  source-map-js@1.2.2: {}
 
   source-map-js@1.3.0: {}
 
@@ -2897,7 +3099,29 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  typescript@6.0.3: {}
+  typescript@7.1.2:
+    optionalDependencies:
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   undici-types@7.24.6: {}
 
@@ -2910,10 +3134,10 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vite-plugin-singlefile@2.3.4(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0)):
+  vite-plugin-singlefile@2.3.4(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0)):
     dependencies:
       picomatch: 4.0.7
-      vite: 8.4.2(@types/node@26.6.12)(sass@1.109.0)
+      vite: 8.4.2(@types/node@26.6.12)(sass@2.2.0)
 
   vite@8.4.2(@types/node@26.6.12)(sass@1.109.0):
     dependencies:
@@ -2927,6 +3151,19 @@ snapshots:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
       sass: 1.109.0
+
+  vite@8.4.2(@types/node@26.6.12)(sass@2.2.0):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rolldown: 1.4.0
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 26.6.12
+      fsevents: 2.3.3
+      napi-windows-process-start-time: 0.1.0
+      sass: 2.2.0
 
   vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@1.109.0)):
     dependencies:
@@ -2950,6 +3187,28 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
+  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0)):
+    dependencies:
+      '@types/chai': 5.2.3
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.12)(sass@2.2.0))
+      chai: 6.3.0
+      es-module-lexer: 2.3.2
+      expect-type: 1.4.0
+      magic-string: 1.4.5
+      obug: 3.0.0
+      picomatch: 4.0.7
+      std-env: 4.3.0
+      tinybench: 6.2.3
+      tinyexec: 1.3.1
+      tinyglobby: 0.2.17
+      vite: 8.4.2(@types/node@26.6.12)(sass@2.2.0)
+      why-is-node-running: 3.2.1
+    optionalDependencies:
+      '@types/node': 26.6.12
+      jsdom: 31.3.0
+    transitivePeerDependencies:
+      - msw
+
   w3c-keyname@2.2.8: {}
 
   w3c-xmlserializer@6.0.0:
@@ -2961,14 +3220,6 @@ snapshots:
   webidl-conversions@8.0.1: {}
 
   whatwg-mimetype@5.0.0: {}
-
-  whatwg-url@17.3.1:
-    dependencies:
-      '@exodus/bytes': 1.16.0
-      tr46: 7.0.0
-      webidl-conversions: 8.0.1
-    transitivePeerDependencies:
-      - '@noble/hashes'
 
   whatwg-url@17.3.2:
     dependencies:
