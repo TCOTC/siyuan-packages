@@ -34,12 +34,12 @@ catalog:
   "@codemirror/search": "6.7.3"
   "@codemirror/state": "6.7.6"
   "@codemirror/view": "6.44.3"
-  "@uiw/codemirror-theme-vscode": "4.25.14"
+  "@uiw/codemirror-theme-vscode": "4.25.15"
   acorn: "8.19.2"
-  prettier: "3.10.2"
+  prettier: "3.10.3"
 
   # 构建工具链
-  vite: "^8.4.2"
+  vite: "^8.4.4"
   vite-plugin-singlefile: "^2.3.4"
   sass: "^1.109.0"
   archiver: "^8.0.0"
@@ -48,8 +48,8 @@ catalog:
   # 代码质量
   typescript: "^6.0.3"
   # 格式化与 lint 都交给 oxc：一个工具链覆盖 TS / SCSS / Markdown / JSON
-  oxfmt: "^0.82.0"
-  oxlint: "^1.97.0"
+  oxfmt: "^0.83.0"
+  oxlint: "^1.98.0"
   # 与 engines.node 的最低版本对齐：类型定义了 Node 的 API 面
   "@types/node": "^26.6.12"
 
